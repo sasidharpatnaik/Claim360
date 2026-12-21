@@ -78,13 +78,14 @@ public class AuthController {
 		return ResponseEntity.ok(new TokenResponse(
 				token,
 				"Bearer",
-				Duration.between(issuedAt, expiresAt).toSeconds()));
+				Duration.between(issuedAt, expiresAt).toSeconds(),
+				roles));
 	}
 
 	public record TokenRequest(String username, String password) {
 	}
 
-	public record TokenResponse(String accessToken, String tokenType, long expiresIn) {
+	public record TokenResponse(String accessToken, String tokenType, long expiresIn, List<String> roles) {
 	}
 
 	public record ErrorResponse(String error) {
