@@ -29,6 +29,8 @@ spring:
       hibernate:
         format_sql: true
 app:
+  web:
+    allowed-origin: ${FRONTEND_ORIGIN:http://localhost:4200}
   security:
     jwt:
       secret: N1jXnKVtqgBD6XFvn7PbYTpEijDz2+2OovgR5Apdjcs=

@@ -1,0 +1,14 @@
+<router-outlet />
+
+@if (notificationMessage()) {
+  <div class="success-backdrop" (keydown.escape)="dismissNotification()">
+    <section class="success-modal" role="dialog" aria-modal="true" aria-labelledby="success-title">
+      <button class="modal-close" type="button" aria-label="Close success message" (click)="dismissNotification()">×</button>
+      <span class="modal-check" aria-hidden="true">✓</span>
+      <p class="modal-eyebrow">ACCOUNT CREATED</p>
+      <h2 id="success-title">Registration successful!</h2>
+      <p class="modal-message">{{ notificationMessage() }}</p>
+      <button class="modal-continue" type="button" autofocus (click)="dismissNotification()">Continue to home</button>
+    </section>
+  </div>
+}
