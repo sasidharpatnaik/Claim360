@@ -1,0 +1,44 @@
+server:
+  port: 8081
+spring:
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+
+      chat:
+        options:
+          model: llama3.1:8b
+          temperature: 0.2
+
+      embedding:
+        options:
+          model: nomic-embed-text
+  application:
+    name: Claims 360
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=chubb_claims360;encrypt=true;trustServerCertificate=true
+    username: sa
+    password: password
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    database-platform: org.hibernate.dialect.SQLServerDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+app:
+  security:
+    jwt:
+      secret: N1jXnKVtqgBD6XFvn7PbYTpEijDz2+2OovgR5Apdjcs=
+      issuer: claim360
+      expiration: 15m
+    users:
+      admin:
+        username: ${ADMIN_USERNAME:admin}
+        password: admin@123
+      claimant:
+        password: claimant@123
+      claims-staff:
+        password: claimsStaff@123
